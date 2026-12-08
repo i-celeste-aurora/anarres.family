@@ -210,6 +210,10 @@ const StatusReactButton: React.FC<{
     react.action();
     if (allowed) onToggle();
   }, [onToggle, react, allowed]);
+  const onClose = useCallback(() => {
+    onFalse();
+    target?.focus();
+  }, [target]);
   const onEmojiPick = useCallback(
     (emoji: EmojiData) => {
       dispatch(
@@ -254,7 +258,7 @@ const StatusReactButton: React.FC<{
 
       <Popover
         isOpen={open}
-        onClose={onFalse}
+        onClose={onClose}
         reference={target}
         placement='top-start'
         strategy='fixed'
@@ -267,7 +271,7 @@ const StatusReactButton: React.FC<{
           <div onClick={preventBubbling}>
             <EmojiDropdown
               onPick={onEmojiPick}
-              onClose={onFalse}
+              onClose={onClose}
               className={placement}
               {...props}
             />
